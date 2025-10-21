@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Horário de Impressão 3D Otimizado</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🖨️ Calculadora de Impressão 3D</h1>
+            <p class="subtitle">Otimize o horário de início para finalizar entre 09:00 e 16:00</p>
+            <div class="current-time">
+                <span class="time-label">Horário Atual:</span>
+                <span id="current-time" class="time-value">--:--:--</span>
+            </div>
+        </header>
+
+        <main>
+            <section class="calculator-section">
+                <div class="input-section">
+                    <h2>Duração da Impressão</h2>
+                    
+                    <!-- Entrada em HH:MM -->
+                    <div class="input-group">
+                        <label for="time-input">Insira o tempo (HH:MM)</label>
+                        <div class="input-wrapper">
+                            <input 
+                                type="text" 
+                                id="time-input" 
+                                placeholder="Ex: 03:30" 
+                                maxlength="5"
+                            >
+                            <span class="input-unit">HH:MM</span>
+                        </div>
+                        <small class="input-hint">Formato: horas:minutos (ex: 03:30 para 3 horas e 30 minutos)</small>
+                    </div>
+
+                    <!-- Exibição em horas decimais -->
+                    <div class="input-group">
+                        <label for="decimal-display">Equivalente em Horas Decimais</label>
+                        <div class="input-wrapper">
+                            <input 
+                                type="text" 
+                                id="decimal-display" 
+                                placeholder="0.0" 
+                                readonly
+                            >
+                            <span class="input-unit">h</span>
+                        </div>
+                        <small class="input-hint">Conversão automática (03:30 = 3.5h)</small>
+                    </div>
+
+                    <!-- Entrada alternativa em horas decimais -->
+                    <div class="input-group">
+                        <label for="decimal-input">Ou insira diretamente em horas decimais</label>
+                        <div class="input-wrapper">
+                            <input 
+                                type="number" 
+                                id="decimal-input" 
+                                placeholder="Ex: 3.5" 
+                                step="0.1"
+                            >
+                            <span class="input-unit">h</span>
+                        </div>
+                        <small class="input-hint">Qualquer valor numérico é aceito</small>
+                    </div>
+                </div>
+
+                <button id="calculate-btn" class="btn btn-primary">Calcular Horário Ideal</button>
+
+                <div id="result-container" class="result-container hidden">
+                    <div id="result-card" class="result-card"></div>
+                </div>
+
+                <div id="error-message" class="error-message hidden"></div>
+            </section>
+
+            <section class="info-section">
+                <h2>ℹ️ Como Funciona</h2>
+                <div class="info-content">
+                    <p>
+                        Esta calculadora ajuda você a determinar o melhor horário para iniciar uma impressão 3D, 
+                        garantindo que a finalização ocorra sempre entre <strong>09:00 e 16:00</strong>.
+                    </p>
+                    <ul>
+                        <li><strong>Opção Ideal:</strong> Se você puder iniciar agora e terminar na janela de 09:00-16:00, essa será a recomendação.</li>
+                        <li><strong>Opção Sugerida:</strong> Se não for possível iniciar agora, a calculadora sugere o próximo melhor horário.</li>
+                        <li><strong>Duração:</strong> Aceita qualquer valor de duração. Use HH:MM ou horas decimais.</li>
+                        <li><strong>Conversão:</strong> A calculadora converte automaticamente entre HH:MM e horas decimais.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="examples-section">
+                <h2>📋 Exemplos Rápidos</h2>
+                <div class="examples-grid">
+                    <button class="example-btn" onclick="calculateWithDuration(3)">3h</button>
+                    <button class="example-btn" onclick="calculateWithDuration(3.5)">3h30min</button>
+                    <button class="example-btn" onclick="calculateWithDuration(7)">7h</button>
+                    <button class="example-btn" onclick="calculateWithDuration(10)">10h</button>
+                    <button class="example-btn" onclick="calculateWithDuration(15)">15h</button>
+                    <button class="example-btn" onclick="calculateWithDuration(24)">24h</button>
+                    <button class="example-btn" onclick="calculateWithDuration(29)">29h</button>
+                    <button class="example-btn" onclick="calculateWithDuration(48)">48h</button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Ferramenta de Otimização de Impressão 3D | Desenvolvido com ❤️</p>
+        </footer>
+    </div>
+
+    <script src="3d_print_calculator.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+
