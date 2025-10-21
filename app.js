@@ -32,13 +32,13 @@ decimalInput.addEventListener(\'keypress\', (e) => {
  * Atualiza o horário atual a cada segundo
  */
 function updateCurrentTime() {
-    console.log(\'updateCurrentTime called\');
+    
     const now = new Date();
     const hours = String(now.getHours()).padStart(2, \'0\');
     const minutes = String(now.getMinutes()).padStart(2, \'0\');
     const seconds = String(now.getSeconds()).padStart(2, \'0\');
     currentTimeDisplay.textContent = `${hours}:${minutes}:${seconds}`;
-    console.log(\'Current time updated to:\', currentTimeDisplay.textContent);
+    
 }
 
 /**
@@ -258,9 +258,9 @@ function hideError() {
 }
 
 // Inicializar ao carregar a página
-console.log(\'app.js loaded\');
+
 document.addEventListener(\'DOMContentLoaded\', () => {
-    console.log(\'DOMContentLoaded fired\');
+    
     // Atualizar o horário atual imediatamente
     updateCurrentTime();
     
